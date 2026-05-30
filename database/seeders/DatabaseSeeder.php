@@ -18,9 +18,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $acme = Company::firstOrCreate(
-            ['slug' => 'acme-inc'],
-            ['name' => 'Acme Inc.'],
+        $abc = Company::firstOrCreate(
+            ['slug' => 'abc-inc'],
+            ['name' => 'ABC Inc.'],
         );
 
         $users = [
@@ -34,13 +34,13 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Admin',
                 'email' => 'admin@gmail.com',
                 'role' => Role::Admin,
-                'company_id' => $acme->id,
+                'company_id' => $abc->id,
             ],
             [
                 'name' => 'Member',
                 'email' => 'member@gmail.com',
                 'role' => Role::Member,
-                'company_id' => $acme->id,
+                'company_id' => $abc->id,
             ],
         ];
 
