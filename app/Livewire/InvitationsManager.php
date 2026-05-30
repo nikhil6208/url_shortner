@@ -66,7 +66,7 @@ class InvitationsManager extends Component
         ]);
 
         $role = Role::from($data['role']);
-        Gate::authorize('inviteToCompany', [$company, $role]);
+        Gate::authorize('inviteToCompany', [Invitation::class, $company, $role]);
 
         $invitation = Invitation::createPending(
             company: $company,
